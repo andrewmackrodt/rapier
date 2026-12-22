@@ -516,6 +516,9 @@ impl RigidBody {
     /// far in the object’s path the CCD algorithm is allowed to inspect. Large values can impact
     /// performance badly by increasing the work needed from the broad-phase.
     ///
+    /// It only applies to contacts between two dynamic bodies: contacts with fixed and kinematic
+    /// bodies keep the regular prediction distance.
+    ///
     /// It is a generally cheaper variant of regular CCD (that can be enabled with
     /// [`RigidBody::enable_ccd`] since it relies on predictive constraints instead of
     /// shape-cast and substeps.
@@ -1521,6 +1524,9 @@ pub struct RigidBodyBuilder {
     /// far in the object’s path the CCD algorithm is allowed to inspect. Large values can impact
     /// performance badly by increasing the work needed from the broad-phase.
     ///
+    /// It only applies to contacts between two dynamic bodies: contacts with fixed and kinematic
+    /// bodies keep the regular prediction distance.
+    ///
     /// It is a generally cheaper variant of regular CCD (that can be enabled with
     /// [`RigidBodyBuilder::ccd_enabled`] since it relies on predictive constraints instead of
     /// shape-cast and substeps.
@@ -1922,6 +1928,9 @@ impl RigidBodyBuilder {
     /// slow-but-thin to moderately fast objects. The soft CCD prediction distance indicates how
     /// far in the object’s path the CCD algorithm is allowed to inspect. Large values can impact
     /// performance badly by increasing the work needed from the broad-phase.
+    ///
+    /// It only applies to contacts between two dynamic bodies: contacts with fixed and kinematic
+    /// bodies keep the regular prediction distance.
     ///
     /// It is a generally cheaper variant of regular CCD (that can be enabled with
     /// [`RigidBodyBuilder::ccd_enabled`] since it relies on predictive constraints instead of

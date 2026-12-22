@@ -290,8 +290,16 @@ pub(super) fn process_pair(
         let pos12 = co1.pos.inv_mul(&co2.pos);
 
         let contact_skin_sum = co1.contact_skin() + co2.contact_skin();
-        let soft_ccd_prediction1 = rb1.map(|rb| rb.soft_ccd_prediction()).unwrap_or(0.0);
-        let soft_ccd_prediction2 = rb2.map(|rb| rb.soft_ccd_prediction()).unwrap_or(0.0);
+        // Soft-CCD only widens the prediction between two dynamic bodies. Against fixed or kinematic
+        // geometry, it would collect mesh faces the body never reaches, and the solver would then
+        // stop the body at these faces' (infinite) planes.
+        let soft_ccd_prediction = |rb: Option<&crate::dynamics::RigidBody>| {
+            rb.filter(|_| rb_type1.is_dynamic() && rb_type2.is_dynamic())
+                .map(|rb| rb.soft_ccd_prediction())
+                .unwrap_or(0.0)
+        };
+        let soft_ccd_prediction1 = soft_ccd_prediction(rb1);
+        let soft_ccd_prediction2 = soft_ccd_prediction(rb2);
         let effective_prediction_distance = if soft_ccd_prediction1 > 0.0
             || soft_ccd_prediction2 > 0.0
         {
